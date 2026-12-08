@@ -77,6 +77,18 @@ Opening `index.html` directly with `file://` also works, but a local server is c
 - Product artwork is inline SVG generated in `assets/js/site.js` (`motifSVG`).
 - The promotional film is linked out to YouTube rather than embedded, so the page keeps its no-third-party-requests promise.
 
+## SEO
+
+In place:
+
+- Descriptive `<title>` (54 chars) and meta description (132 chars), canonical URL, explicit `robots` directives, Open Graph + Twitter cards with a 1200×630 image.
+- JSON-LD `@graph`: `Organization`, `WebSite` and `MobileApplication` (install URLs for both stores, screenshots, offer, publisher).
+- Semantic heading order, descriptive alt text on every screenshot, internal anchor links, privacy page, branded 404.
+- `robots.txt` + `sitemap.xml` + `.nojekyll`.
+- Mobile-first layout, explicit image dimensions (no layout shift), lazy images, preloaded self-hosted fonts, no third-party requests.
+
+Publishing step: push, verify the property in Google Search Console, submit `sitemap.xml`, then request indexing. On-page SEO makes the site eligible and clickable; rankings for competitive queries like "tide times" still need content depth, backlinks and time.
+
 ## Deploying
 
 Commit to `main`; GitHub Pages serves the repository root. `CNAME` is intentionally absent — this is a user site at `kuanmeng-skm.github.io`.
