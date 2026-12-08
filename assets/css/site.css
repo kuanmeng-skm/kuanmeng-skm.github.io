@@ -1700,6 +1700,28 @@ body::-webkit-scrollbar-thumb {
   border-radius: 16px;
   color: var(--text-2);
 }
+.shelf-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: clamp(22px, 2.6vw, 32px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.shelf-more p {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.shelf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+}
 
 /* -------------------------------------------------------------- final cta */
 .final {

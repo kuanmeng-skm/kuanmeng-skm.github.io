@@ -9,6 +9,8 @@ Live: <https://kuanmeng-skm.github.io/>
 - Google Play: <https://play.google.com/store/apps/details?id=com.shoreguide.app>
 - App Store (iPhone & iPad): <https://apps.apple.com/app/id6833820014>
 - Promo film: <https://youtube.com/shorts/TC_P6_vDm0Q>
+- All apps on Google Play: <https://play.google.com/store/apps/dev?id=5995933369529198996>
+- All apps on the App Store: <https://apps.apple.com/us/developer/kuan-meng-see/id6783845862>
 
 ## Pages
 
