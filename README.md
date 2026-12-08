@@ -16,6 +16,10 @@ Live: <https://kuanmeng-skm.github.io/>
 | --- | --- |
 | `index.html` | Studio homepage: studio hero, product shelf, principles, invitation |
 | `shore-guide/index.html` | Shore Guide product page at `/shore-guide/` (modes, scoring, accuracy, FAQ, download) |
+| `shore-guide/fishing/` | Sitelink landing: Fishing Times |
+| `shore-guide/planner/` | Sitelink landing: Beach Day Planner |
+| `shore-guide/offline/` | Sitelink landing: Works Offline |
+| `shore-guide/privacy/` | Sitelink landing: Privacy First |
 | `privacy.html` | Privacy note for the website and the apps |
 | `404.html` | Branded not-found page (GitHub Pages uses it automatically) |
 
@@ -91,6 +95,7 @@ In place:
 - Descriptive titles and meta descriptions, canonical URLs, explicit `robots` directives, Open Graph + Twitter cards with separate studio and product images.
 - JSON-LD: homepage `Organization` / `WebSite` / `CollectionPage` / `ItemList`; product page `MobileApplication` with both store install URLs, screenshots, offer, plus `BreadcrumbList` and `FAQPage`.
 - Semantic heading order, descriptive alt text on every screenshot, internal links, privacy page, branded 404.
+- Four ad sitelink landing pages under `/shore-guide/` with unique copy and FAQ schema.
 - `robots.txt` + `sitemap.xml` + `.nojekyll`.
 - Mobile-first layout, explicit image dimensions (no layout shift), lazy images, preloaded self-hosted fonts, no third-party requests.
 
