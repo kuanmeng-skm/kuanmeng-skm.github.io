@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://kuanmeng-skm.github.io/sitemap.xml

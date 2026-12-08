@@ -1,9 +1,625 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>My GitHub Site</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SKM Studios — Shore Guide, tides for 55,000 beaches</title>
+    <meta
+      name="description"
+      content="Shore Guide reads the tide, the Sun and the Moon for 55,000 beaches and names the hours worth going. On Android, iPhone and iPad. Works offline, no account. By SKM Studios."
+    />
+    <meta name="theme-color" content="#04100e" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://kuanmeng-skm.github.io/" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/img/app-icon-180.png" />
+    <link rel="preload" href="assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/instrumentsans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SKM Studios" />
+    <meta property="og:title" content="Shore Guide — know the water before you go" />
+    <meta
+      property="og:description"
+      content="Tide, Sun and Moon for 55,000 beaches, with the hours worth going and a reason for every score. On Android, iPhone and iPad. Works offline, no account."
+    />
+    <meta property="og:url" content="https://kuanmeng-skm.github.io/" />
+    <meta property="og:image" content="https://kuanmeng-skm.github.io/assets/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shore Guide on a phone with the headline: Know the water before you go." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shore Guide — know the water before you go" />
+    <meta name="twitter:description" content="Tide, Sun and Moon for 55,000 beaches. On Android, iPhone and iPad. Works offline, no account." />
+    <meta name="twitter:image" content="https://kuanmeng-skm.github.io/assets/img/og.png" />
+
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Shore Guide",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Android, iOS",
+        "description": "Tide, Sun and Moon forecasts for 55,000 beaches, with scored fishing, swimming and picnic windows, a day planner and a month calendar. Works offline with no account.",
+        "url": "https://play.google.com/store/apps/details?id=com.shoreguide.app",
+        "image": "https://kuanmeng-skm.github.io/assets/img/app-icon-512.webp",
+        "sameAs": [
+          "https://apps.apple.com/app/id6833820014",
+          "https://youtube.com/shorts/TC_P6_vDm0Q"
+        ],
+        "publisher": { "@type": "Organization", "name": "SKM Studios" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
-  <body>
-    <h1>Hello, World!</h1>
+
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M5 3.4v17.2a1 1 0 0 0 1.53.85l13.6-8.6a1 1 0 0 0 0-1.7L6.53 2.55A1 1 0 0 0 5 3.4Z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-apple" viewBox="0 0 24 24">
+        <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-play-circle" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+        <path d="M10 8.8v6.4l5.2-3.2Z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none">
+        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none">
+        <path d="M12 4v15M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none">
+        <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none">
+        <path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none">
+        <path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none">
+        <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24" fill="none">
+        <path d="M14.5 5 7.5 12l7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24" fill="none">
+        <path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-waves" viewBox="0 0 24 24" fill="none">
+        <path d="M3 9c2.4 0 2.4-2 4.8-2s2.4 2 4.8 2 2.4-2 4.8-2 2.4 2 3.6 2M3 15c2.4 0 2.4-2 4.8-2s2.4 2 4.8 2 2.4-2 4.8-2 2.4 2 3.6 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none">
+        <path d="M20 14.7A8.7 8.7 0 0 1 9.3 4a8.7 8.7 0 1 0 10.7 10.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-cloud-off" viewBox="0 0 24 24" fill="none">
+        <path d="M7.5 18h9.2a4.3 4.3 0 0 0 1.2-8.4A6.2 6.2 0 0 0 8.4 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M4.5 6.5a6 6 0 0 0 .9 10.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none">
+        <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.5" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+        <path d="m4.5 8 6.6 4.7a1.6 1.6 0 0 0 1.8 0L19.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none">
+        <rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+        <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="SKM Studios, back to top">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="14.4" stroke="currentColor" stroke-opacity=".38" />
+            <circle cx="16" cy="11" r="3.3" fill="currentColor" />
+            <path d="M5.6 20c3.3 0 3.3-2.8 6.6-2.8s3.3 2.8 6.6 2.8 3.3-2.8 6.6-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M5.6 24.2c3.3 0 3.3-2.8 6.6-2.8s3.3 2.8 6.6 2.8 3.3-2.8 6.6-2.8" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="brand-name">SKM&nbsp;Studios</span>
+        </a>
+
+        <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+          <a href="#screens">Shore Guide</a>
+          <a href="#studio">Studio</a>
+          <a href="#products">Products</a>
+          <a href="#support">Support</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-primary btn-sm" href="#download">
+            <span>Get the app</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+            <svg class="icon nav-toggle-open" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon nav-toggle-close" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================================================ hero -->
+      <section class="hero" data-hero>
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-glow hero-glow--1"></span>
+          <span class="hero-glow hero-glow--2"></span>
+          <span class="hero-moon"></span>
+          <span class="hero-grid-lines"></span>
+          <svg class="hero-contour" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+            <g stroke="currentColor" stroke-width="1">
+              <path d="M-100 760C160 660 300 760 520 700s300-120 520-70 320 120 560 40" />
+              <path d="M-100 800C160 700 300 800 520 740s300-120 520-70 320 120 560 40" opacity=".7" />
+              <path d="M-100 840C160 740 300 840 520 780s300-120 520-70 320 120 560 40" opacity=".42" />
+              <path d="M-100 880C160 780 300 880 520 820s300-120 520-70 320 120 560 40" opacity=".22" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal"><span class="eyebrow-dot"></span>SKM Studios · Independent software</p>
+            <h1 class="reveal">Know the water<br /><em>before you go.</em></h1>
+            <p class="lede reveal">
+              Shore Guide reads the tide, the Sun and the Moon for any of 55,000 beaches — then names
+              the hours worth going. It works on a headland with no signal, and there is no account to make.
+            </p>
+            <div class="cta-row reveal">
+              <div class="store-row">
+                <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.shoreguide.app" target="_blank" rel="noopener">
+                  <span class="btn-play-icon"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg></span>
+                  <span class="btn-play-text"><small>Get it on</small><strong>Google Play</strong></span>
+                </a>
+                <a class="btn btn-store" href="https://apps.apple.com/app/id6833820014" target="_blank" rel="noopener">
+                  <span class="btn-store-icon"><svg class="icon" aria-hidden="true"><use href="#i-apple" /></svg></span>
+                  <span class="btn-play-text"><small>Download on the</small><strong>App Store</strong></span>
+                </a>
+              </div>
+              <div class="secondary-links">
+                <a class="link-quiet" href="#screens">See the screens <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a>
+                <a class="link-quiet" href="https://youtube.com/shorts/TC_P6_vDm0Q" target="_blank" rel="noopener">Watch the film <svg class="icon" aria-hidden="true"><use href="#i-play-circle" /></svg></a>
+              </div>
+            </div>
+            <p class="hero-note reveal">Free to start <span>·</span> One-time purchase removes ads <span>·</span> iPhone, iPad &amp; Android</p>
+          </div>
+
+          <div class="hero-visual reveal" data-hero-visual>
+            <span class="hero-visual-halo" aria-hidden="true"></span>
+            <svg class="hero-orbit" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+              <circle cx="310" cy="310" r="252" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="2 10" />
+              <circle cx="310" cy="58" r="4" fill="currentColor" fill-opacity=".7" />
+              <circle cx="310" cy="310" r="308" stroke="currentColor" stroke-opacity=".07" />
+            </svg>
+            <figure class="hero-device">
+              <img
+                src="assets/img/device-tide.webp"
+                width="914"
+                height="1390"
+                alt="Shore Guide open at Ocean Beach, San Francisco: the tide is rising, high water is 8:14 PM, and the best fishing window is 3:00 to 6:00 PM."
+                fetchpriority="high"
+                decoding="async"
+              />
+            </figure>
+            <div class="chips" aria-hidden="true">
+              <div class="chip chip--a">
+                <svg class="icon" aria-hidden="true"><use href="#i-cloud-off" /></svg>
+                <span><small>Offline first</small><strong>No signal, still works</strong></span>
+              </div>
+              <div class="chip chip--b">
+                <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
+                <span><small>Sun + Moon</small><strong>Light, phase, rise &amp; set</strong></span>
+              </div>
+              <div class="chip chip--c">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+                <span><small>No account</small><strong>Nothing to sign up for</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shell">
+          <dl class="stats reveal">
+            <div class="stat">
+              <dt>Beaches mapped</dt>
+              <dd>55,000</dd>
+            </div>
+            <div class="stat">
+              <dt>Tide gauges</dt>
+              <dd>322</dd>
+            </div>
+            <div class="stat">
+              <dt>Languages</dt>
+              <dd>16</dd>
+            </div>
+            <div class="stat">
+              <dt>Accounts required</dt>
+              <dd>0</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ========================================================= screens -->
+      <section class="screens section" id="screens">
+        <div class="shell section-head">
+          <div class="section-head-main">
+            <p class="eyebrow reveal"><span class="eyebrow-index">01</span>Inside the app</p>
+            <h2 class="reveal">Six screens.<br />One question: <em>should I go?</em></h2>
+          </div>
+          <div class="section-head-aside reveal">
+            <p>
+              No dashboard to learn. Pick a beach, look at the water, and read the answer in a
+              sentence. The maths runs on the phone, so the answer survives a dead spot.
+            </p>
+            <a class="link-arrow" href="#download">
+              Get Shore Guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="carousel" data-carousel>
+          <div class="carousel-track" data-carousel-track tabindex="0" role="group" aria-label="Shore Guide screens, scroll horizontally">
+            <figure class="screen-card reveal">
+              <div class="screen-frame"><img src="assets/img/screen-tide.webp" width="863" height="1364" alt="The tide card: rising water, high water at 8:14 PM, a confidence rating, the tide curve with a now marker and a fishing score of 79." loading="lazy" decoding="async" /></div>
+              <figcaption class="screen-caption">
+                <span class="screen-num">01</span>
+                <div><h3>The tide card</h3><p>Rising or falling, when high water lands, and how much to trust the number.</p></div>
+              </figcaption>
+            </figure>
+            <figure class="screen-card reveal">
+              <div class="screen-frame"><img src="assets/img/screen-planner.webp" width="863" height="1364" alt="The planner: a date range, daytime and weekend preferences, and the best three days ranked with reasons." loading="lazy" decoding="async" /></div>
+              <figcaption class="screen-caption">
+                <span class="screen-num">02</span>
+                <div><h3>The planner</h3><p>Choose your dates and preferences. It ranks the days and says why.</p></div>
+              </figcaption>
+            </figure>
+            <figure class="screen-card reveal">
+              <div class="screen-frame"><img src="assets/img/screen-calendar.webp" width="863" height="1364" alt="The month calendar for November: every day rated with Moon phase and tide times." loading="lazy" decoding="async" /></div>
+              <figcaption class="screen-caption">
+                <span class="screen-num">03</span>
+                <div><h3>The month</h3><p>A whole month rated at a glance, with Moon phase and tide times.</p></div>
+              </figcaption>
+            </figure>
+            <figure class="screen-card reveal">
+              <div class="screen-frame"><img src="assets/img/screen-sky.webp" width="863" height="1364" alt="The sky view: the Sun and Moon through the day, low-light windows and where to look." loading="lazy" decoding="async" /></div>
+              <figcaption class="screen-caption">
+                <span class="screen-num">04</span>
+                <div><h3>The sky</h3><p>Where the Sun and Moon sit through the day, and when the light turns kind.</p></div>
+              </figcaption>
+            </figure>
+            <figure class="screen-card reveal">
+              <div class="screen-frame"><img src="assets/img/screen-beaches.webp" width="863" height="1364" alt="The beach finder: search by name with results shown on a map and grouped by island and region." loading="lazy" decoding="async" /></div>
+              <figcaption class="screen-caption">
+                <span class="screen-num">05</span>
+                <div><h3>The map</h3><p>55,000 named beaches, searchable in English or the local script.</p></div>
+              </figcaption>
+            </figure>
+            <figure class="screen-card reveal">
+              <div class="screen-frame"><img src="assets/img/screen-swim.webp" width="863" height="1364" alt="Teluk Kemang in Port Dickson: swimming is good from 10:00 to 12:00, with a score of 80 and wave advice." loading="lazy" decoding="async" /></div>
+              <figcaption class="screen-caption">
+                <span class="screen-num">06</span>
+                <div><h3>Swim &amp; picnic</h3><p>Good hours from tide and daylight, plus waves and UV when you are online.</p></div>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="shell carousel-foot">
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous screens">
+                <svg class="icon" aria-hidden="true"><use href="#i-chev-left" /></svg>
+              </button>
+              <button class="carousel-btn" type="button" data-carousel-next aria-label="Next screens">
+                <svg class="icon" aria-hidden="true"><use href="#i-chev-right" /></svg>
+              </button>
+            </div>
+            <div class="carousel-progress">
+              <span class="carousel-count" data-carousel-count>01–03 / 06</span>
+              <span class="carousel-bar-wrap"><span class="carousel-bar" data-carousel-bar></span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== detail -->
+      <section class="detail section">
+        <div class="shell">
+          <div class="detail-head">
+            <div>
+              <p class="eyebrow reveal"><span class="eyebrow-index">02</span>The detail</p>
+              <h2 class="reveal">Small answers,<br /><em>honestly reasoned.</em></h2>
+            </div>
+            <div class="detail-aside reveal">
+              <p class="detail-quote">A tide table tells you the water is high. It does not tell you whether to go.</p>
+              <p class="detail-note">
+                So Shore Guide turns the same numbers into scored hours — and shows the reasoning
+                rather than asking for trust.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-list">
+            <article class="feature-row reveal">
+              <span class="feature-num">01</span>
+              <h3>Fishing windows <span>Water, light, Moon</span></h3>
+              <p>Moving water, low light, Moon phase and solunar periods, scored into the best hours of the day. Every score comes with its reason in a sentence.</p>
+            </article>
+            <article class="feature-row reveal">
+              <span class="feature-num">02</span>
+              <h3>Swimming <span>Tide &amp; daylight first</span></h3>
+              <p>Good hours built from the tide and daylight. With the forecast on, wind, waves, rain and UV join in — and the app still calls it a rough guide, not a safety forecast.</p>
+            </article>
+            <article class="feature-row reveal">
+              <span class="feature-num">03</span>
+              <h3>Picnics <span>Dry, bright, calm</span></h3>
+              <p>Finds the windows when the beach is out of the water's way and the light is pleasant, and says plainly when the tide is against the plan.</p>
+            </article>
+            <article class="feature-row reveal">
+              <span class="feature-num">04</span>
+              <h3>Planning ahead <span>Two weeks at a time</span></h3>
+              <p>Rank the days ahead, add the pick to your calendar, or share it with whoever is coming along. Weekends-only and daytime-only are one switch each.</p>
+            </article>
+            <article class="feature-row reveal">
+              <span class="feature-num">05</span>
+              <h3>Reminders <span>Only for good windows</span></h3>
+              <p>A notification before a worthwhile window opens at your beach. No nagging on the days that do not matter.</p>
+            </article>
+            <article class="feature-row reveal">
+              <span class="feature-num">06</span>
+              <h3>Offline by design <span>The maths is local</span></h3>
+              <p>Tide, Sun and Moon calculations run on your phone. Only the map background and the optional weather forecast need a connection.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== accuracy -->
+      <section class="accuracy section" id="accuracy">
+        <div class="paper reveal">
+          <span class="paper-grain" aria-hidden="true"></span>
+          <svg class="paper-contour" viewBox="0 0 1200 800" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <g stroke="currentColor" stroke-width="1">
+              <path d="M-40 640c160-70 260 20 400-30s240-110 400-70 240 100 480 30" />
+              <path d="M-40 690c160-70 260 20 400-30s240-110 400-70 240 100 480 30" opacity=".65" />
+              <path d="M-40 740c160-70 260 20 400-30s240-110 400-70 240 100 480 30" opacity=".4" />
+              <path d="M-40 790c160-70 260 20 400-30s240-110 400-70 240 100 480 30" opacity=".2" />
+            </g>
+          </svg>
+
+          <div class="paper-grid">
+            <div class="paper-copy">
+              <p class="eyebrow eyebrow--dark"><span class="eyebrow-index">03</span>Accuracy, honestly</p>
+              <h2>We show<br /><em>the working.</em></h2>
+              <p>
+                Tides come from EOT20, a global model built from satellite measurements and corrected
+                with 322 real tide gauges. Near a NOAA station in the United States, the app uses
+                NOAA's published tables instead.
+              </p>
+              <ul class="paper-list">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span><strong>Checked against gauges.</strong> Every US and Australian beach was compared with live gauge readings.</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span><strong>Confidence on the card.</strong> You can see how sure the app is for your beach before you plan around it.</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span><strong>Honest about limits.</strong> A lake or an up-river beach says so instead of inventing a sea tide. Wind and weather move real water, so local flags still win.</span>
+                </li>
+              </ul>
+              <a class="link-arrow link-arrow--dark" href="https://play.google.com/store/apps/details?id=com.shoreguide.app" target="_blank" rel="noopener">
+                The numbers, under More &gt; How it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+              </a>
+            </div>
+
+            <div class="paper-visual">
+              <figure class="paper-device">
+                <img src="assets/img/screen-sky.webp" width="863" height="1364" alt="The Sun, Earth and Moon view from Shore Guide, explaining why spring tides run bigger." loading="lazy" decoding="async" />
+              </figure>
+              <div class="paper-stamp">
+                <span class="stamp-label">Tide model</span>
+                <strong>EOT20</strong>
+                <span class="stamp-note">322 gauges · NOAA tables near US stations</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== studio -->
+      <section class="studio section" id="studio">
+        <div class="shell">
+          <p class="eyebrow reveal"><span class="eyebrow-index">04</span>The studio</p>
+          <div class="studio-grid">
+            <div class="studio-statement">
+              <h2 class="reveal">Considered software<br /><em>for the outdoors.</em></h2>
+              <p class="lede reveal">
+                SKM Studios is a small independent studio building tools for the coast and the people
+                on it. We keep the scope tight, the maths honest, and the phone out of your way.
+              </p>
+              <p class="studio-quote reveal">
+                We would rather be right about one tide than clever about ten features.
+              </p>
+            </div>
+
+            <div class="studio-principles">
+              <article class="principle reveal">
+                <span class="principle-label">Offline first</span>
+                <h3>The answers live on the phone.</h3>
+                <p>Tide, Sun and Moon calculations are computed locally, not fetched. Headlands, islands and dead spots are all allowed.</p>
+              </article>
+              <article class="principle reveal">
+                <span class="principle-label">No accounts</span>
+                <h3>Nothing to sign up for.</h3>
+                <p>No login, no profile, no cloud shelf of your beach history. The app opens and works.</p>
+              </article>
+              <article class="principle reveal">
+                <span class="principle-label">Private by default</span>
+                <h3>Your coast stays yours.</h3>
+                <p>Your location stays on the device. The weather forecast is optional, and sends only a position rounded to about a kilometre.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="privacy-strip reveal">
+            <p><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg> No location stored on a server</p>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-cloud-off" /></svg> No data collected or shared</p>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg> Forecast optional, about 1 km</p>
+            <a class="link-arrow" href="privacy.html">Read the privacy note <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== products -->
+      <section class="products section" id="products">
+        <div class="shell">
+          <div class="section-head">
+            <div class="section-head-main">
+              <p class="eyebrow reveal"><span class="eyebrow-index">05</span>The shelf</p>
+              <h2 class="reveal">One app out.<br /><em>More on the bench.</em></h2>
+            </div>
+            <div class="section-head-aside reveal">
+              <p>
+                Every SKM Studios product starts with the same question: what does the person outside
+                actually need to know? Shore Guide is the first answer. The next ones are taking shape.
+              </p>
+              <p class="product-count"><span data-product-count>3 in the works</span></p>
+            </div>
+          </div>
+
+          <div class="products-wrap" data-product-grid>
+            <noscript>
+              <p class="noscript-note">
+                Shore Guide is available on
+                <a href="https://play.google.com/store/apps/details?id=com.shoreguide.app">Google Play</a>.
+                More products are on the way.
+              </p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== final cta -->
+      <section class="final section" id="download">
+        <div class="shell">
+          <div class="final-panel reveal">
+            <span class="final-glow" aria-hidden="true"></span>
+            <svg class="final-tide" viewBox="0 0 1200 260" fill="none" aria-hidden="true" preserveAspectRatio="none">
+              <path d="M0 180c90-70 150 10 240-40s150-100 240-50 150 110 240 60 150-90 240-40 150 90 240 20" stroke="url(#final-grad)" stroke-width="1.5" />
+              <defs>
+                <linearGradient id="final-grad" x1="0" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8fe6c9" stop-opacity="0" />
+                  <stop offset=".35" stop-color="#8fe6c9" stop-opacity=".7" />
+                  <stop offset=".7" stop-color="#e9c187" stop-opacity=".7" />
+                  <stop offset="1" stop-color="#e9c187" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="final-copy">
+              <p class="eyebrow"><span class="eyebrow-index">06</span>Take it with you</p>
+              <h2>Know the water<br /><em>before you go.</em></h2>
+              <p class="lede">Free to start on Google Play and the App Store. One purchase removes the ads, forever — no subscription.</p>
+              <div class="cta-row">
+                <div class="store-row">
+                  <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.shoreguide.app" target="_blank" rel="noopener">
+                    <span class="btn-play-icon"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg></span>
+                    <span class="btn-play-text"><small>Get it on</small><strong>Google Play</strong></span>
+                  </a>
+                  <a class="btn btn-store" href="https://apps.apple.com/app/id6833820014" target="_blank" rel="noopener">
+                    <span class="btn-store-icon"><svg class="icon" aria-hidden="true"><use href="#i-apple" /></svg></span>
+                    <span class="btn-play-text"><small>Download on the</small><strong>App Store</strong></span>
+                  </a>
+                </div>
+                <div class="secondary-links">
+                  <a class="link-quiet" href="privacy.html">Privacy note <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  <a class="link-quiet" href="https://youtube.com/shorts/TC_P6_vDm0Q" target="_blank" rel="noopener">Watch the film <svg class="icon" aria-hidden="true"><use href="#i-play-circle" /></svg></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="final-art" aria-hidden="true">
+              <img src="assets/img/app-icon-512.webp" width="512" height="512" alt="" loading="lazy" decoding="async" />
+              <span class="final-art-ring"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================ footer -->
+    <footer class="site-footer" id="support">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="SKM Studios, back to top">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14.4" stroke="currentColor" stroke-opacity=".38" />
+              <circle cx="16" cy="11" r="3.3" fill="currentColor" />
+              <path d="M5.6 20c3.3 0 3.3-2.8 6.6-2.8s3.3 2.8 6.6 2.8 3.3-2.8 6.6-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M5.6 24.2c3.3 0 3.3-2.8 6.6-2.8s3.3 2.8 6.6 2.8 3.3-2.8 6.6-2.8" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="brand-name">SKM&nbsp;Studios</span>
+          </a>
+          <p class="footer-tag">Small, careful apps for the coast and the people on it.</p>
+          <a class="footer-mail" href="mailto:kuanmeng.see@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>kuanmeng.see@gmail.com
+          </a>
+        </div>
+
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="#screens">Shore Guide</a></li>
+            <li><a href="#products">The shelf</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.shoreguide.app" target="_blank" rel="noopener">Google Play</a></li>
+            <li><a href="https://apps.apple.com/app/id6833820014" target="_blank" rel="noopener">App Store</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Studio">
+          <h2>Studio</h2>
+          <ul>
+            <li><a href="#studio">About</a></li>
+            <li><a href="#accuracy">Accuracy</a></li>
+            <li><a href="mailto:kuanmeng.see@gmail.com">Get in touch</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Support">
+          <h2>Support</h2>
+          <ul>
+            <li><a href="privacy.html">Privacy note</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.shoreguide.app" target="_blank" rel="noopener">Data safety</a></li>
+            <li><a href="mailto:kuanmeng.see@gmail.com?subject=Shore%20Guide%20support">App support</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="shell footer-bottom">
+        <p>© <span data-year>2026</span> SKM Studios. All rights reserved.</p>
+        <p class="footer-trademark">Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.</p>
+        <a class="footer-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+      </div>
+    </footer>
+
+    <script src="assets/js/products.js" defer></script>
+    <script src="assets/js/site.js" defer></script>
   </body>
 </html>
