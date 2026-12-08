@@ -1,6 +1,8 @@
 # SKM Studios — website
 
-A static marketing site for SKM Studios and **Shore Guide: Tides & Fishing**, served by GitHub Pages from this repository. No build step, no framework, no third-party requests.
+A studio-first marketing site for SKM Studios, with **Shore Guide: Tides & Fishing** as the first product on the shelf. Served by GitHub Pages from this repository. No build step, no framework, no third-party requests.
+
+The homepage is the studio and portfolio. Shore Guide's deep-dive lives at `/shore-guide/`, so new products can be added without redesigning the site.
 
 Live: <https://kuanmeng-skm.github.io/>
 
@@ -12,8 +14,9 @@ Live: <https://kuanmeng-skm.github.io/>
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Studio homepage: hero, app screens, detail, accuracy, studio, product shelf, download |
-| `privacy.html` | Privacy note for the website and the app |
+| `index.html` | Studio homepage: studio hero, product shelf, principles, invitation |
+| `shore-guide/index.html` | Shore Guide product page at `/shore-guide/` (modes, scoring, accuracy, FAQ, download) |
+| `privacy.html` | Privacy note for the website and the apps |
 | `404.html` | Branded not-found page (GitHub Pages uses it automatically) |
 
 ## Adding a product
@@ -34,6 +37,7 @@ Add an object to `window.SKM_PRODUCTS` and the card appears automatically — no
   motif: "contour",                // artwork: "tide" | "contour" | "moon" | "grid"
   icon: "assets/img/new-app.webp",
   image: "assets/img/device-new-app.webp",  // optional, featured card only
+  page: "new-app/",                 // optional product page, links the card
   version: "First release · Month Year",     // optional
   links: {
     primary: "https://play.google.com/store/apps/details?id=…",
@@ -63,9 +67,11 @@ Opening `index.html` directly with `file://` also works, but a local server is c
 
 ## Design notes
 
+- **Logo:** a crescent-over-water emblem with an SKM serif / STUDIOS mono lockup. Inline SVG in each page's sprite (`#i-mark`) and `favicon.svg`.
 - **Type:** Fraunces (display serif), Instrument Sans (UI/body), IBM Plex Mono (labels and numbers). All self-hosted in `assets/fonts/` — no Google Fonts request at runtime.
 - **Palette:** deep-water greens and near-black, sea glass (`#8fe6c9`), a warm moon gold (`#e9c187`), and a paper band (`#f5eddf`) used to break the dark page.
 - **Glass:** translucent panels use `backdrop-filter` with a low-contrast gradient and a hairline border; effects degrade to opaque surfaces if a browser lacks support.
+- **Store buttons:** custom pills using the official coloured Google Play glyph and Apple mark.
 - **Motion:** scroll reveals, a slow orbit, floating spec chips and carousel snapping. All disabled under `prefers-reduced-motion: reduce`.
 - **Accessibility:** skip link, visible focus rings, semantic landmarks, descriptive alt text, keyboard-operable carousel and mobile menu, 44px+ touch targets.
 - **No tracking:** no analytics, cookies, third-party fonts, scripts or images.
@@ -73,7 +79,7 @@ Opening `index.html` directly with `file://` also works, but a local server is c
 ## Assets
 
 - App icon and screenshots are the official Shore Guide store assets, cropped and re-encoded to WebP in `assets/img/`.
-- `og.png` is the committed 1200×630 social card.
+- `og.png` is the studio social card; `og-shore-guide.png` is the product page card.
 - Product artwork is inline SVG generated in `assets/js/site.js` (`motifSVG`).
 - The promotional film is linked out to YouTube rather than embedded, so the page keeps its no-third-party-requests promise.
 
@@ -81,9 +87,10 @@ Opening `index.html` directly with `file://` also works, but a local server is c
 
 In place:
 
-- Descriptive `<title>` (54 chars) and meta description (132 chars), canonical URL, explicit `robots` directives, Open Graph + Twitter cards with a 1200×630 image.
-- JSON-LD `@graph`: `Organization`, `WebSite` and `MobileApplication` (install URLs for both stores, screenshots, offer, publisher).
-- Semantic heading order, descriptive alt text on every screenshot, internal anchor links, privacy page, branded 404.
+- Homepage targets the studio (`SKM Studios`, independent app studio); `/shore-guide/` targets the app (`tide times`, `best fishing hours`, `offline tide app`). No keyword cannibalisation.
+- Descriptive titles and meta descriptions, canonical URLs, explicit `robots` directives, Open Graph + Twitter cards with separate studio and product images.
+- JSON-LD: homepage `Organization` / `WebSite` / `CollectionPage` / `ItemList`; product page `MobileApplication` with both store install URLs, screenshots, offer, plus `BreadcrumbList` and `FAQPage`.
+- Semantic heading order, descriptive alt text on every screenshot, internal links, privacy page, branded 404.
 - `robots.txt` + `sitemap.xml` + `.nojekyll`.
 - Mobile-first layout, explicit image dimensions (no layout shift), lazy images, preloaded self-hosted fonts, no third-party requests.
 

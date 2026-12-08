@@ -10,7 +10,7 @@
 
   /* ---------------------------------------------------------------- icons */
   var icons = {
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 2.6a1.2 1.2 0 0 0-.6 1v16.8a1.2 1.2 0 0 0 .6 1l10-9.4Z" fill="currentColor"/><path d="m15.2 10.9 3.9-2.3a1.2 1.2 0 0 1 0 2l-3.9 2.3-2.1-1Z" fill="currentColor" opacity=".7"/></svg>',
+    play: '<svg viewBox="30 336.7 120.9 129.2" aria-hidden="true"><path fill="#5778c5" d="M99.1 401.1l-64.3-64.3c-2.6.6-4.8 2.9-4.8 7.6v113.8c0 4.3 1.7 7.4 4.9 7.7L99.1 401.1z"/><path fill="#3bad49" d="M99.1 401.1l20.1-20.2-79.1-43.1c-1.7-1-3.6-1.3-5.3-1L99.1 401.1z"/><path fill="#f6b60b" d="M119.2 421.2c15.3-8.4 27-14.8 28-15.3 3.2-1.7 6.5-6.2 0-9.7-2.1-1.1-13.4-7.3-28-15.3l-20.1 20.2 20.1 20.1z"/><path fill="#eb3131" d="M99.1 401.1l-64.2 64.7c1.5.2 3.2-.2 5.2-1.3 4.2-2.3 48.8-26.7 79.1-43.3l-20.1-20.1z"/></svg>',
     apple:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" fill="currentColor"/></svg>',
     arrow:
@@ -167,8 +167,10 @@
     }
     var more = doc.createElement("a");
     more.className = "text-link";
-    more.href = "#screens";
-    more.innerHTML = "See the screens " + icons.arrowDown;
+    more.href = p.page || "#screens";
+    more.innerHTML = p.page
+      ? "Explore " + p.name + " " + icons.arrow
+      : "See the screens " + icons.arrowDown;
     actions.appendChild(more);
     copy.appendChild(actions);
 
@@ -253,12 +255,25 @@
     grid.appendChild(sub);
 
     var featuredHeader = doc.querySelector("[data-product-count]");
+    var live = products.filter(function (p) {
+      return p.status === "live";
+    }).length;
+    var soon = products.filter(function (p) {
+      return p.status === "soon" && p.type !== "note";
+    }).length;
     if (featuredHeader) {
       featuredHeader.textContent =
-        products.filter(function (p) {
-          return p.type !== "note";
-        }).length + " in the works";
+        live + " shipping · " + soon + " in the workshop";
     }
+    var pad = function (n) {
+      return String(n).padStart(2, "0");
+    };
+    doc.querySelectorAll("[data-count-live]").forEach(function (node) {
+      node.textContent = pad(live);
+    });
+    doc.querySelectorAll("[data-count-soon]").forEach(function (node) {
+      node.textContent = pad(soon);
+    });
   }
 
   /* --------------------------------------------------------------- header */

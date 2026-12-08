@@ -18,6 +18,7 @@
        motif:     "tide" | "contour" | "moon" | "grid", // card artwork
        icon:      "assets/img/app-icon-128.webp",       // optional
        links:     { primary: "https://…", appStore: "https://apps.apple.com/…" }, // store URLs
+       page:      "shore-guide/",           // optional product page, links the card
        featured:  true,                     // one featured product, large card
        workingTitle: true                   // optional, hides store meta
      }
@@ -41,6 +42,7 @@ window.SKM_PRODUCTS = [
     motif: "tide",
     icon: "assets/img/app-icon-128.webp",
     image: "assets/img/device-tide.webp",
+    page: "shore-guide/",
     links: {
       primary:
         "https://play.google.com/store/apps/details?id=com.shoreguide.app",
